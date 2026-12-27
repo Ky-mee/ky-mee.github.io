@@ -20,8 +20,8 @@ a{color:var(--acc)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
-nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+nav ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
 nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
 button{font:inherit;cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
 button:hover{border-color:var(--acc)}
@@ -50,13 +50,13 @@ h2::before{content:"~/";color:var(--acc);font-family:"JetBrains Mono",monospace;
 .about{max-width:62ch;font-size:1.1rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filters button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.proj,.exp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
+.proj,.exp,.cert{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
 .proj[hidden]{display:none}
-.proj header,.exp header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.proj h3,.exp h3{font-size:1.3rem}
+.proj header,.exp header,.cert header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj h3,.exp h3,.cert h3{font-size:1.3rem}
 .when,.stack{color:var(--mut);font-size:14px}
 .stack{margin:6px 0 10px}
-.proj .desc,.exp .desc{margin:0;max-width:75ch}
+.proj .desc,.exp .desc,.cert .desc{margin:0;max-width:75ch}
 .proj ul,.exp ul{margin:0;padding-left:20px}.proj li,.exp li{margin:5px 0;max-width:75ch}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .skills h3{font-size:1.05rem;margin-bottom:10px}
@@ -95,7 +95,7 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 </head>
 <body>
 <nav><div class="wrap"><b class="mono">daniel@portfolio</b>
-<ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul>
 <button id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -186,6 +186,25 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 <li>Secretary of Technical and Multimedia, School Attack programme with GPMS</li>
 </ul></div></section>
 
+<section id="certifications"><div class="wrap">
+<h2>Certifications</h2>
+<article class="cert">
+<header><h3>Agentic AI for All</h3><span class="when mono">25 Dec 2026 · <a href="certs/agentic-ai-for-all.pdf" target="_blank" rel="noopener">View PDF</a></span></header>
+<p class="stack mono">Ministry of Digital, Malaysia · 2 Hours</p>
+<p class="desc">Covers foundational Agentic AI concepts including AI agents, prompt engineering, workflow automation, responsible AI practices, and practical use of AI tools in daily and workplace settings.</p>
+</article>
+<article class="cert">
+<header><h3>AI Nation 2030: The MADANI Approach</h3><span class="when mono">25 Dec 2026 · <a href="certs/ai-nation-2030.pdf" target="_blank" rel="noopener">View PDF</a></span></header>
+<p class="stack mono">Ministry of Digital, Malaysia · 30 Mins</p>
+<p class="desc">Covers Malaysia’s AI vision, MADANI values, and responsible AI adoption.</p>
+</article>
+<article class="cert">
+<header><h3>Understanding Digital Transformation</h3><span class="when mono">25 Dec 2026 · <a href="certs/understanding-digital-transformation.pdf" target="_blank" rel="noopener">View PDF</a> · <a href="https://coursera.org/verify/BVM6SY0SZQFN" target="_blank" rel="noopener">Verify</a></span></header>
+<p class="stack mono">MyDIGITAL Corporation · Coursera (Rakyat Digital)</p>
+<p class="desc">Online course authorized by MyDIGITAL Corporation and offered through Coursera, endorsed by the Ministry of Digital, Malaysia.</p>
+</article>
+</div></section>
+
 <section id="contact"><div class="wrap">
 <h2>Contact</h2>
 <p>Based in Batu Caves, Selangor.</p>
@@ -200,12 +219,13 @@ var root=document.documentElement,out=document.getElementById("out"),inp=documen
 function dark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 document.getElementById("theme").onclick=function(){root.dataset.theme=dark()?"light":"dark"};
 var C={
-help:["Commands: whoami, experience, skills, projects, education, contact, clear","Click a button below or type a command."],
+help:["Commands: whoami, experience, skills, projects, education, certifications, contact, clear","Click a button below or type a command."],
 whoami:["Daniel Aiman Hakimi bin Mohd Zamani","Technical Assistant Intern, CET Development SDN. BHD. (Hospital Sungai Buloh)","Software developer, Batu Caves, Selangor","Computer Science (Software Development), UTeM","Languages spoken: Malay, English"],
 experience:["Technical Assistant (Internship), CET Development SDN. BHD.","Site  : Hospital Sungai Buloh","Period: 28 Sep 2026 - 12 Mar 2027 (Ongoing)","Scope : Hardware/software device issues, device maintenance, documentation"],
 skills:["Languages : HTML CSS JavaScript TypeScript PHP Java C++ Python Kotlin Dart SQL PostgreSQL","Frameworks: React, React Native, Next.js, Flutter, Flask, Node.js, Git","Tools     : VS Code, Android Studio, Docker, SQLite, Vite, XAMPP, phpMyAdmin, Firebase, Supabase, GitHub"],
 projects:["1. CM: Self-hosted Flask/SQLite corrective maintenance & PDF/Excel reporting system","2. ARS: Zero-dependency Node.js staff attendance, shift & overtime web app","3. HandSaid: React/TypeScript sign language PWA with MediaPipe camera coaching","4. PocketPlan: Flutter budgeting app with Gemini AI advisor & spending forecasts","5. Ipetro: Vessel inspection reporting web app, cut documentation time by 50%","6. Lost and Found UTeM: Campus Android app for 15,000+ students"],
 education:["UTeM: BCS (Software Development) with Honours, CGPA 3.34","Malacca Matriculation College: Physical Science, CGPA 3.00"],
+certifications:["1. Agentic AI for All (Ministry of Digital, Malaysia - Dec 2026)","2. AI Nation 2030: The MADANI Approach (Ministry of Digital, Malaysia - Dec 2026)","3. Understanding Digital Transformation (MyDIGITAL Corp / Coursera - Dec 2026)"],
 contact:["Email : danielhakimi.zamani@gmail.com","GitHub: github.com/Ky-mee"]};
 var seq=0;function line(t,cls){var d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;d.style.animationDelay=(seq++*70)+"ms";out.appendChild(d)}
 function run(raw){var c=raw.trim().toLowerCase();if(!c)return;seq=0;
@@ -221,7 +241,7 @@ var ps=[].slice.call(document.querySelectorAll(".proj")),fl=document.getElementB
 ["All","Python","Node.js","React","Flutter","Firebase","Supabase"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t==="All");
 b.onclick=function(){[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});ps.forEach(function(p){p.hidden=!(t==="All"||p.dataset.tags.split(" ").indexOf(t)>-1)})};fl.appendChild(b)});
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("js");
-var els=[].slice.call(document.querySelectorAll("section h2,.about,.exp,.proj,.chips,.edu div,.list li,.mail"));
+var els=[].slice.call(document.querySelectorAll("section h2,.about,.exp,.proj,.cert,.chips,.edu div,.list li,.mail"));
 els.forEach(function(e){e.classList.add("rv")});
 [].forEach.call(document.querySelectorAll(".chips li"),function(l,i){l.style.setProperty("--i",i%12)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});
