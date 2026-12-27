@@ -3,313 +3,986 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daniel Aiman Hakimi — Software Developer</title>
+<title>Daniel Aiman Hakimi | Software Developer</title>
 <meta name="description" content="Software developer building mobile and web apps with Flutter, React, Python, Node.js, and Firebase.">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
+</script>
 <style>
-:root{--bg:#f3f6fb;--panel:#fff;--ink:#0b1220;--mut:#4d5b73;--line:#d5dce8;--acc:#0369a1;--ok:#15803d;--warn:#b45309;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a101c;--panel:#111a2b;--ink:#e6edf7;--mut:#93a3bd;--line:#223049;--acc:#38bdf8;--ok:#4ade80;--warn:#fbbf24}}
-:root[data-theme="dark"]{--bg:#0a101c;--panel:#111a2b;--ink:#e6edf7;--mut:#93a3bd;--line:#223049;--acc:#38bdf8;--ok:#4ade80;--warn:#fbbf24}
+:root{
+  --bg:#F8FAFC;
+  --nav-bg:rgba(248,250,252,.86);
+  --surface:#FFFFFF;
+  --surface-2:#F1F5F9;
+  --console-bg:#0B1120;
+  --console-bar:#111A2E;
+  --console-border:#233046;
+  --console-ink:#F1F5F9;
+  --console-muted:#94A3B8;
+  --console-cmd:#38BDF8;
+  --console-ok:#4ADE80;
+  --border:#E2E8F0;
+  --border-strong:#64748B;
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#475569;
+  --accent:#0369A1;
+  --accent-hover:#075985;
+  --accent-ink:#FFFFFF;
+  --accent-soft:rgba(3,105,161,.08);
+  --status-ok:#166534;
+  --status-bg:rgba(22,101,52,.08);
+  --focus:#B45309;
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 10px 26px -12px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.05);
+  --shadow-lg:0 24px 56px -16px rgba(15,23,42,.28);
+  --r-tag:4px;
+  --r-ctl:8px;
+  --r-card:12px;
+  --nav-h:64px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090D16;
+    --nav-bg:rgba(9,13,22,.84);
+    --surface:#101726;
+    --surface-2:#172033;
+    --border:#233046;
+    --border-strong:#64748B;
+    --ink:#F1F5F9;
+    --ink-2:#CBD5E1;
+    --muted:#94A3B8;
+    --accent:#38BDF8;
+    --accent-hover:#7DD3FC;
+    --accent-ink:#06131F;
+    --accent-soft:rgba(56,189,248,.12);
+    --status-ok:#4ADE80;
+    --status-bg:rgba(74,222,128,.12);
+    --focus:#F59E0B;
+    --shadow-sm:none;
+    --shadow-md:0 14px 32px -14px rgba(0,0,0,.55);
+    --shadow-lg:0 28px 64px -16px rgba(0,0,0,.72);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090D16;
+  --nav-bg:rgba(9,13,22,.84);
+  --surface:#101726;
+  --surface-2:#172033;
+  --border:#233046;
+  --border-strong:#64748B;
+  --ink:#F1F5F9;
+  --ink-2:#CBD5E1;
+  --muted:#94A3B8;
+  --accent:#38BDF8;
+  --accent-hover:#7DD3FC;
+  --accent-ink:#06131F;
+  --accent-soft:rgba(56,189,248,.12);
+  --status-ok:#4ADE80;
+  --status-bg:rgba(74,222,128,.12);
+  --focus:#F59E0B;
+  --shadow-sm:none;
+  --shadow-md:0 14px 32px -14px rgba(0,0,0,.55);
+  --shadow-lg:0 28px 64px -16px rgba(0,0,0,.72);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Space Grotesk",system-ui,sans-serif}
-h1,h2,h3{margin:0;line-height:1.1}
-a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--warn);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
-nav ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
-nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
-button{font:inherit;cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
-button:hover{border-color:var(--acc)}
-.hero{padding:56px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.03em;font-weight:700}
-.hero p{color:var(--mut);font-size:1.15rem;max-width:32ch;margin:18px 0 24px}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 20px);
+  scrollbar-color:var(--border-strong) var(--bg);
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea{caret-color:var(--accent)}
+
+h1,h2,h3{margin:0;color:var(--ink);font-weight:600;line-height:1.15;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1.5px;transition:color .16s var(--ease)}
+a:hover{color:var(--accent-hover)}
+
+a[href],button,summary,select,label[for]{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+
+.skip{
+  position:absolute;left:16px;top:-80px;z-index:50;
+  background:var(--accent);color:var(--accent-ink);
+  padding:10px 16px;border-radius:var(--r-ctl);font-weight:600;text-decoration:none;
+}
+.skip:hover{background:var(--accent-hover);color:var(--accent-ink)}
+.skip:focus{top:12px}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.ico{width:16px;height:16px;flex-shrink:0;display:inline-block;vertical-align:-3px}
+
+/* Navigation */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:var(--nav-h);gap:16px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;
+  letter-spacing:-.01em;min-height:44px;flex-shrink:0;
+}
+.brand:hover{color:var(--accent)}
+.brand-mark{
+  width:28px;height:28px;border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--accent);
+}
+.nav-links{
+  display:flex;align-items:center;gap:4px;
+  list-style:none;margin:0;padding:0;
+}
+.nav-links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
+  border-radius:var(--r-ctl);color:var(--muted);text-decoration:none;
+  font-size:14px;font-weight:500;
+  transition:color .16s var(--ease),background-color .16s var(--ease);
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a[aria-current="location"]{color:var(--ink);background:var(--accent-soft)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+button{
+  font:inherit;font-weight:500;color:var(--ink);
+  background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--r-ctl);padding:0 14px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .16s var(--ease),background-color .16s var(--ease),color .16s var(--ease),transform .14s var(--ease);
+}
+button:hover{border-color:var(--accent);background:var(--surface-2)}
+button:active{transform:scale(.98)}
+.nav-btn{font-size:14px;padding:0 12px}
+#menu-btn{display:none}
+
+/* Hero */
+.hero{padding:64px 0 72px}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:48px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.35rem,4.6vw,3.55rem);
+  font-weight:700;letter-spacing:-.035em;line-height:1.06;
+}
+.hero-lead{
+  color:var(--ink-2);font-size:1.125rem;line-height:1.6;
+  max-width:40ch;margin:20px 0 28px;
+}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.cta a{padding:10px 18px;border-radius:8px;border:1px solid var(--acc);text-decoration:none;font-weight:700}
-.cta a.p{background:var(--acc);color:var(--bg)}
-.term{background:#0a101c;color:#e6edf7;border:1px solid #223049;border-radius:12px;overflow:hidden;font-size:14px}
-.term .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#111a2b;border-bottom:1px solid #223049;color:#93a3bd}
-.term .bar i{width:11px;height:11px;border-radius:50%;background:#f87171}.term .bar i:nth-child(2){background:#fbbf24}.term .bar i:nth-child(3){background:#4ade80}
-.term .bar span{margin-left:8px}
-#out{height:300px;overflow:auto;padding:14px;white-space:pre-wrap;word-break:break-word}
-#out .c{color:#38bdf8}#out .k{color:#4ade80}
-.prompt{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #223049}
-.prompt label{color:#4ade80}
-.prompt input{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;outline:0}
-.prompt:focus-within{box-shadow:inset 0 0 0 2px #38bdf8}
-.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}
-.quick button{background:#111a2b;color:#e6edf7;border-color:#223049;font-size:13px;padding:3px 10px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:28px}
-h2::before{content:"~/";color:var(--acc);font-family:"JetBrains Mono",monospace;margin-right:2px}
-.about{max-width:62ch;font-size:1.1rem}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.filters button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.proj,.exp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
+.cta a{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 18px;border-radius:var(--r-ctl);
+  border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);
+  text-decoration:none;font-size:15px;font-weight:600;
+  transition:border-color .16s var(--ease),background-color .16s var(--ease),color .16s var(--ease),transform .14s var(--ease);
+}
+.cta a:hover{border-color:var(--accent);background:var(--surface-2);color:var(--ink)}
+.cta a:active{transform:scale(.98)}
+.cta a.primary{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+}
+.cta a.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-ink)}
+
+/* Interactive IT Console */
+.term{
+  background:var(--console-bg);color:var(--console-ink);
+  border:1px solid var(--console-border);border-radius:var(--r-card);
+  overflow:hidden;box-shadow:var(--shadow-md);font-size:13.5px;
+}
+.term-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;background:var(--console-bar);
+  border-bottom:1px solid var(--console-border);
+  color:var(--console-muted);font-size:12.5px;
+}
+.term-title{display:inline-flex;align-items:center;gap:8px;color:var(--console-ink);font-weight:500}
+.term-hint{color:var(--console-muted)}
+#out{
+  height:272px;overflow:auto;padding:16px;
+  white-space:pre-wrap;word-break:break-word;line-height:1.6;
+  scrollbar-color:#334155 var(--console-bg);
+}
+#out .c{color:var(--console-cmd);font-weight:500;margin-top:6px}
+#out .c:first-child{margin-top:0}
+#out .k{color:var(--console-ok)}
+.prompt{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px;border-top:1px solid var(--console-border);
+  background:rgba(255,255,255,.02);
+}
+.prompt label{color:var(--console-ok);font-weight:600;user-select:none}
+.prompt input{
+  flex:1;min-width:0;background:none;border:0;color:var(--console-ink);
+  font-family:var(--font-mono);font-size:16px;line-height:1.5;
+  padding:6px 0;outline:0;
+}
+.prompt input::placeholder{color:#94A3B8}
+.prompt:focus-within{box-shadow:inset 0 0 0 2px var(--console-cmd)}
+.quick{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:12px 16px 14px;border-top:1px solid var(--console-border);
+  background:var(--console-bar);
+}
+.quick button{
+  background:var(--console-bg);color:var(--console-ink);
+  border:1px solid #334155;border-radius:6px;
+  font-family:var(--font-mono);font-size:12.5px;
+  min-height:36px;padding:0 11px;
+}
+.quick button:hover{border-color:var(--console-cmd);background:#172033;color:#FFFFFF}
+
+/* Sections */
+main section{padding:76px 0;border-top:1px solid var(--border)}
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:32px;
+}
+.sec-head h2{font-size:clamp(1.5rem,2.8vw,2rem);letter-spacing:-.025em}
+.sec-meta{font-size:13px;color:var(--muted)}
+
+/* About: Editorial 2-column split */
+.about-grid{
+  display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);
+  gap:32px;align-items:start;
+}
+.about-facts{
+  display:grid;gap:14px;margin:0;padding:18px 20px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);
+  box-shadow:var(--shadow-sm);
+}
+.about-facts dt{font-size:12px;color:var(--muted);margin-bottom:2px}
+.about-facts dd{margin:0;font-size:14px;font-weight:500;color:var(--ink)}
+.about-copy{font-size:1.08rem;line-height:1.75;color:var(--ink-2);max-width:65ch}
+
+/* Experience: Full-width structured dossier */
+.exp{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-card);padding:28px;box-shadow:var(--shadow-sm);
+}
+.exp-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;flex-wrap:wrap;margin-bottom:10px;
+}
+.exp h3{font-size:1.25rem;letter-spacing:-.015em}
+.exp-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 10px;border-radius:var(--r-tag);
+  background:var(--status-bg);color:var(--status-ok);
+  font-size:12.5px;font-weight:600;
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.when{color:var(--muted);font-size:13.5px}
+.subline{color:var(--muted);font-size:14px;margin-bottom:18px}
+.exp ul{margin:0;padding-left:20px;color:var(--ink-2)}
+.exp li{margin:8px 0;max-width:72ch}
+
+/* Projects: Filter bar + 2-column responsive engineering grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{
+  min-height:40px;padding:0 14px;font-size:14px;
+  background:var(--surface);border-color:var(--border-strong);color:var(--ink-2);
+}
+.filters button:hover{color:var(--ink);border-color:var(--accent)}
+.filters button[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;
+}
+.proj-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+}
+.proj{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-card);padding:24px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease);
+}
+.proj:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:var(--shadow-md)}
 .proj[hidden]{display:none}
-.proj header,.exp header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.proj h3,.exp h3{font-size:1.3rem}
-.when,.stack{color:var(--mut);font-size:14px}
-.stack{margin:6px 0 10px}
-.proj .desc,.exp .desc{margin:0;max-width:75ch}
-.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.cert{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.cert h3{font-size:1.1rem;line-height:1.25}
-.cert .stack{margin:0}
-.cert .desc{margin:0;font-size:14px;color:var(--mut)}
-.cert-shot{padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:block;width:100%;transition:border-color .2s,transform .2s}
-.cert-shot:hover{border-color:var(--acc);transform:translateY(-2px)}
-.cert-shot img{display:block;width:100%;height:auto;aspect-ratio:1600/1133;object-fit:contain;background:#fff}
-.cert-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:13px;color:var(--mut)}
-#cert-dlg{width:min(960px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);overflow:hidden}
-#cert-dlg::backdrop{background:rgba(10,16,28,.75)}
-.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.dlg-actions{display:flex;gap:10px;align-items:center}
-.dlg-actions a{font-size:14px;text-decoration:none}
-.dlg-body{padding:16px;overflow:auto;max-height:calc(92vh - 64px);background:var(--bg)}
-.dlg-body img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
-.proj ul,.exp ul{margin:0;padding-left:20px}.proj li,.exp li{margin:5px 0;max-width:75ch}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.skills h3{font-size:1.05rem;margin-bottom:10px}
+.proj-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;min-height:24px;
+}
+.proj-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;text-decoration:none;
+  padding:4px 8px;margin:-4px -8px;border-radius:6px;
+}
+.proj-link:hover{background:var(--accent-soft)}
+.proj h3{font-size:1.18rem;letter-spacing:-.015em}
+.proj .desc{color:var(--ink-2);font-size:15px;line-height:1.6}
+.tags{
+  display:flex;flex-wrap:wrap;gap:6px;list-style:none;
+  margin:auto 0 0;padding:8px 0 0;border-top:1px solid var(--border);
+}
+.tags li{
+  background:var(--surface-2);color:var(--ink-2);
+  border:1px solid var(--border);border-radius:var(--r-tag);
+  padding:3px 9px;font-size:12.5px;
+}
+
+/* Skills: 3-column specification matrix */
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skill-group{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-card);padding:22px;box-shadow:var(--shadow-sm);
+}
+.skill-group h3{
+  font-size:13px;font-weight:600;color:var(--muted);
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);
+}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.chips li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:14px}
-.chips li:hover{border-color:var(--acc);color:var(--acc)}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.edu div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
-.edu p{margin:4px 0;color:var(--mut)}
-.list{list-style:none;padding:0;margin:0;max-width:70ch}
-.list li{padding:12px 0;border-bottom:1px solid var(--line)}
-.mail{font-size:clamp(1.2rem,3.6vw,2rem);font-weight:700;word-break:break-word}
-footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes ln{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-.hero .wrap>div:first-child>*{opacity:0;animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
-.hero .wrap>div:first-child>:nth-child(1){animation-delay:.1s}
-.hero .wrap>div:first-child>:nth-child(2){animation-delay:.25s}
-.hero .wrap>div:first-child>:nth-child(3){animation-delay:.4s}
-.term{animation:in .8s .35s cubic-bezier(.2,.7,.2,1) both}
-#out div{animation:ln .3s both}
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.js .rv.on{opacity:1;transform:none}
-.js .chips li{opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i,0)*45ms)}
-.js .chips.on li{opacity:1;transform:none}
-.cur,.cur *{cursor:none!important}
-.cur input{cursor:text!important}
-#dot,#ring{position:fixed;top:0;left:0;pointer-events:none;z-index:99;border-radius:50%;opacity:0}
-#dot{width:8px;height:8px;background:var(--acc);margin:-4px 0 0 -4px}
-#ring{width:34px;height:34px;border:2px solid var(--acc);margin:-17px 0 0 -17px;transition:width .2s,height .2s,margin .2s,background .2s}
-#ring.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .wrap>div:first-child>*,.term{opacity:1}}
-@media(max-width:800px){.hero .wrap,.skills,.edu,.certs{grid-template-columns:1fr}nav .wrap{height:auto;flex-wrap:wrap;padding:10px 24px}nav ul{flex-wrap:wrap;gap:12px;font-size:14px}.hero{padding-top:32px}}
+.chips li{
+  background:var(--surface-2);color:var(--ink);
+  border:1px solid var(--border);border-radius:var(--r-tag);
+  padding:5px 11px;font-size:13.5px;font-weight:500;
+}
+
+/* Education & Leadership */
+.edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-card);padding:24px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:8px;
+}
+.edu-card h3{font-size:1.15rem}
+.edu-deg{color:var(--ink-2);font-size:15px}
+.edu-foot{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);
+}
+.cgpa{color:var(--ink);font-weight:600}
+.lead-block{margin-top:36px}
+.lead-block h3{font-size:1.05rem;margin-bottom:14px;color:var(--ink)}
+.lead-list{
+  list-style:none;padding:0;margin:0;
+  border-top:1px solid var(--border);
+}
+.lead-list li{
+  padding:14px 0;border-bottom:1px solid var(--border);
+  color:var(--ink-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.lead-role{font-weight:500;color:var(--ink)}
+.lead-org{color:var(--muted);font-size:14.5px}
+
+/* Certifications: 3-column inline gallery + native dialog */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cert{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-card);padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.cert:hover{border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+.cert-shot{
+  padding:0;min-height:0;border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;background:#FFFFFF;display:block;width:100%;
+  transition:border-color .18s var(--ease),transform .18s var(--ease);
+}
+.cert-shot:hover{border-color:var(--accent);background:#FFFFFF;transform:translateY(-2px)}
+.cert-shot img{
+  display:block;width:100%;height:auto;
+  aspect-ratio:1600/1133;object-fit:contain;background:#FFFFFF;
+}
+.cert h3{font-size:1.08rem;line-height:1.3}
+.cert .subline{margin:0;font-size:13px}
+.cert .desc{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.cert-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;
+  border-top:1px solid var(--border);font-size:13px;color:var(--muted);
+}
+.cert-meta a{
+  display:inline-flex;align-items:center;gap:5px;
+  font-weight:600;text-decoration:none;padding:4px 6px;margin:-4px -6px;border-radius:6px;
+}
+.cert-meta a:hover{background:var(--accent-soft)}
+
+#cert-dlg{
+  width:min(980px,94vw);max-height:92vh;padding:0;
+  border:1px solid var(--border-strong);border-radius:var(--r-card);
+  background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+#cert-dlg::backdrop{background:rgba(9,13,22,.78);backdrop-filter:blur(4px)}
+.dlg-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap;
+}
+.dlg-title{font-size:1rem;font-weight:600;color:var(--ink)}
+.dlg-actions{display:flex;gap:10px;align-items:center}
+.dlg-actions a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+  border-radius:var(--r-ctl);font-size:13.5px;font-weight:600;text-decoration:none;
+}
+.dlg-actions a:hover{background:var(--accent-soft)}
+.dlg-body{padding:18px;overflow:auto;max-height:calc(92vh - 70px);background:var(--bg)}
+.dlg-body img{
+  display:block;width:100%;height:auto;
+  border:1px solid var(--border);border-radius:8px;background:#FFFFFF;
+}
+
+/* Contact */
+.contact-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-card);padding:32px;box-shadow:var(--shadow-sm);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:24px;flex-wrap:wrap;
+}
+.contact-loc{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.mail{
+  font-size:clamp(1.2rem,3vw,1.85rem);font-weight:600;letter-spacing:-.02em;
+  overflow-wrap:anywhere;text-decoration:none;
+}
+.mail:hover{text-decoration:underline}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.contact-actions a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;
+  border:1px solid var(--border-strong);border-radius:var(--r-ctl);
+  background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px;
+  transition:border-color .16s var(--ease),background-color .16s var(--ease);
+}
+.contact-actions a:hover{border-color:var(--accent);background:var(--surface-2);color:var(--ink)}
+
+/* Footer */
+footer{
+  padding:28px 0;border-top:1px solid var(--border);
+  color:var(--muted);font-size:14px;
+}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.foot-top{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 8px;
+  color:var(--muted);text-decoration:none;font-size:13.5px;
+}
+.foot-top:hover{color:var(--ink)}
+
+/* Motion (MOTION 1: single subtle hero entrance + tactile feedback) */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero-copy{animation:fadeUp .38s var(--ease) both}
+  .term{animation:fadeUp .42s .08s var(--ease) both}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* Tablet breakpoint (600px - 899px) */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .about-grid{grid-template-columns:1fr;gap:20px}
+  .about-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Mobile navigation & reflow (<= 860px) */
+@media (max-width:860px){
+  #menu-btn{display:inline-flex}
+  .nav-inner{flex-wrap:wrap;padding:8px 0}
+  .nav-links{
+    display:none;order:3;width:100%;flex-direction:column;align-items:stretch;
+    gap:4px;padding:10px 0 6px;border-top:1px solid var(--border);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:0 12px;min-height:44px}
+}
+
+/* Phone breakpoint (<= 640px) */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav-inner{gap:8px}
+  .brand{font-size:13.5px}
+  #theme{min-width:44px;padding:0}
+  #theme-lbl{display:none}
+  .hero{padding:40px 0 48px}
+  main section{padding:52px 0}
+  .sec-head{margin-bottom:24px}
+  .about-facts{grid-template-columns:1fr}
+  .proj-grid,.skills-grid,.edu-grid,.certs{grid-template-columns:1fr}
+  .exp,.proj,.edu-card,.contact-card{padding:20px}
+  .quick button,.filters button{min-height:44px}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b class="mono">daniel@portfolio</b>
-<ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul>
-<button id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></div></nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero"><div class="wrap">
-<div>
-<h1>Daniel Aiman Hakimi</h1>
-<p>Software developer who builds mobile and web apps people actually use.</p>
-<div class="cta"><a class="p" href="#projects">See my projects</a><a href="https://github.com/Ky-mee" target="_blank" rel="noopener">GitHub</a><a href="mailto:danielhakimi.zamani@gmail.com">Email me</a></div>
+<nav aria-label="Primary">
+<div class="wrap nav-inner">
+  <a class="brand mono" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    </span>
+    <span>daniel@portfolio</span>
+  </a>
+
+  <ul id="nav-menu" class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button id="theme" class="nav-btn" type="button" aria-label="Switch color theme" aria-pressed="false">
+      <svg id="theme-ico" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      <span id="theme-lbl">Theme</span>
+    </button>
+    <button id="menu-btn" class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      <span>Menu</span>
+    </button>
+  </div>
 </div>
-<div class="term mono">
-<div class="bar"><i></i><i></i><i></i><span>Try the terminal</span></div>
-<div id="out" role="log" aria-live="polite"></div>
-<form class="prompt" id="f" autocomplete="off"><label for="cmd">$</label><input id="cmd" aria-label="Terminal command" placeholder="type a command, e.g. help"></form>
-<div class="quick" id="quick"></div>
+</nav>
+
+<header id="top" class="hero">
+<div class="wrap hero-grid">
+  <div class="hero-copy">
+    <h1>Daniel Aiman Hakimi</h1>
+    <p class="hero-lead">Software developer who builds mobile and web apps people actually use.</p>
+    <div class="cta">
+      <a class="primary" href="#projects">See my projects</a>
+      <a href="https://github.com/Ky-mee" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="mailto:danielhakimi.zamani@gmail.com">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <span>Email me</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="term mono" aria-label="Interactive portfolio console">
+    <div class="term-bar">
+      <span class="term-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        <span>Interactive console</span>
+      </span>
+      <span class="term-hint">type help</span>
+    </div>
+    <div id="out" role="log" aria-live="polite" aria-label="Console output"></div>
+    <form class="prompt" id="f" autocomplete="off">
+      <label for="cmd">$</label>
+      <input id="cmd" type="text" inputmode="text" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="help, experience, projects...">
+    </form>
+    <div class="quick" id="quick" role="group" aria-label="Quick console commands"></div>
+  </div>
 </div>
-</div></header>
+</header>
 
-<section id="about"><div class="wrap">
-<h2>About</h2>
-<p class="about">I’m a Bachelor of Computer Science (Software Development) with Honours student at Universiti Teknikal Malaysia Melaka, currently completing my industrial internship as a Technical Assistant with CET Development SDN. BHD. at Hospital Sungai Buloh. I build web and mobile applications using Flutter, React, Python, and Node.js, backed by Firebase, Supabase, and SQLite. I’m fluent in Malay and English.</p>
-</div></section>
-
-<section id="experience"><div class="wrap">
-<h2>Experience</h2>
-<article class="exp">
-<header><h3>Technical Assistant (Internship)</h3><span class="when mono">28 Sep 2026 – 12 Mar 2027 · Ongoing</span></header>
-<p class="stack mono">CET Development SDN. BHD. · Hospital Sungai Buloh</p>
-<ul>
-<li>Assist with hardware and software troubleshooting for devices on-site.</li>
-<li>Maintain devices at the Hospital Sungai Buloh site to keep equipment in working order.</li>
-<li>Handle technical and operational documentation work.</li>
-</ul>
-</article>
-</div></section>
-
-<section id="projects"><div class="wrap">
-<h2>Projects</h2>
-<div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
-<article class="proj" data-tags="Python">
-<header><h3>Corrective Maintenance Management System (CM)</h3><span class="when mono">Dec 2026 · <a href="https://github.com/Ky-mee/CM" target="_blank" rel="noopener">GitHub</a></span></header>
-<p class="stack mono">Python, Flask, SQLite, JavaScript, Docker</p>
-<p class="desc">Self-hosted web system for recording corrective maintenance service forms, mapping custom PDF templates, importing item catalogs, and generating monthly Excel and PDF claim reports.</p>
-</article>
-<article class="proj" data-tags="Node.js">
-<header><h3>Attendance Record System (ARS)</h3><span class="when mono">Dec 2026 · <a href="https://github.com/Ky-mee/ARS" target="_blank" rel="noopener">GitHub</a></span></header>
-<p class="stack mono">Node.js, JavaScript, HTML, CSS, Docker</p>
-<p class="desc">Lightweight self-hosted web app with zero npm dependencies for tracking monthly staff attendance, shift schedules, and overtime, with role-based access and formatted Excel/CSV exports.</p>
-</article>
-<article class="proj" data-tags="React">
-<header><h3>HandSaid Sign Language Studio</h3><span class="when mono">Nov 2026 · <a href="https://github.com/Ky-mee/HandSaid" target="_blank" rel="noopener">GitHub</a></span></header>
-<p class="stack mono">React, TypeScript, Vite, Three.js, MediaPipe</p>
-<p class="desc">Offline-ready sign language learning PWA with a 3D signing coach, live webcam hand-tracking feedback, BIM and ASL packs (152 signs), a 32-language World Atlas, and a custom sign studio recorder.</p>
-</article>
-<article class="proj" data-tags="Flutter Firebase">
-<header><h3>PocketPlan</h3><span class="when mono">Mar 2026 – Jun 2026 · Final Year Project · <a href="https://github.com/Ky-mee/pocket-plan" target="_blank" rel="noopener">GitHub</a></span></header>
-<p class="stack mono">Flutter, Dart, Firebase, Google Gemini, Cloudflare Workers</p>
-<p class="desc">Cross-platform personal finance and budgeting app with flexible split budgeting (starting at 50/30/20), a Gemini AI financial advisor, fuzzy-logic spending forecasts, and budget-aware nearby food discovery.</p>
-</article>
-<article class="proj" data-tags="React Python Supabase">
-<header><h3>Ipetro Visual Inspection Reporting System</h3><span class="when mono">Sep 2025 – Jan 2026 · Team of 5</span></header>
-<p class="stack mono">React Native, Python, Supabase</p>
-<p class="desc">Full-stack web app for oil and gas pressure vessel inspections across 10+ assessment modules, with photo defect annotation that cut manual documentation time by 50%.</p>
-</article>
-<article class="proj" data-tags="React Firebase">
-<header><h3>Lost and Found UTeM</h3><span class="when mono">Oct 2025 – Jan 2026 · Team of 5</span></header>
-<p class="stack mono">React Native, Kotlin, Firebase, Android Studio</p>
-<p class="desc">Campus-wide Android app for 15,000+ UTeM students across 10+ buildings with real-time item reports, keyword search, push notifications, and Firebase role-based claim verification.</p>
-</article>
-</div></section>
-
-<section id="skills"><div class="wrap">
-<h2>Skills</h2>
-<div class="skills">
-<div><h3>Languages</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>PHP</li><li>Java</li><li>C++</li><li>Python</li><li>Kotlin</li><li>Dart</li><li>SQL</li><li>PostgreSQL</li></ul></div>
-<div><h3>Frameworks</h3><ul class="chips"><li>React</li><li>React Native</li><li>Next.js</li><li>Flutter</li><li>Flask</li><li>Node.js</li><li>Git</li></ul></div>
-<div><h3>Tools</h3><ul class="chips"><li>VS Code</li><li>Android Studio</li><li>Docker</li><li>SQLite</li><li>Vite</li><li>XAMPP</li><li>phpMyAdmin</li><li>Firebase</li><li>Supabase</li><li>GitHub</li></ul></div>
-</div></div></section>
-
-<section id="education"><div class="wrap">
-<h2>Education</h2>
-<div class="edu">
-<div><h3>Universiti Teknikal Malaysia Melaka</h3><p>Bachelor of Computer Science (Software Development) with Honours</p><p class="mono">Oct 2023 – present · CGPA 3.34</p></div>
-<div><h3>Malacca Matriculation College</h3><p>Physical Science</p><p class="mono">Jul 2021 – May 2023 · CGPA 3.00</p></div>
+<main id="main">
+<section id="about">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>About</h2>
+    <span class="sec-meta mono">Profile</span>
+  </div>
+  <div class="about-grid">
+    <dl class="about-facts">
+      <div><dt class="mono">Location</dt><dd>Batu Caves, Selangor</dd></div>
+      <div><dt class="mono">Current Role</dt><dd>Technical Assistant Intern</dd></div>
+      <div><dt class="mono">Languages</dt><dd>Malay, English</dd></div>
+    </dl>
+    <p class="about-copy">I’m a Bachelor of Computer Science (Software Development) with Honours student at Universiti Teknikal Malaysia Melaka, currently completing my industrial internship as a Technical Assistant with CET Development SDN. BHD. at Hospital Sungai Buloh. I build web and mobile applications using Flutter, React, Python, and Node.js, backed by Firebase, Supabase, and SQLite. I’m fluent in Malay and English.</p>
+  </div>
 </div>
-<h3 style="margin:36px 0 8px">Leadership</h3>
-<ul class="list">
-<li>Vice Multimedia 1, Exco Multimedia, Gabungan Pelajar Melayu Semenanjung (GPMS)</li>
-<li>Secretary of Technical and Logistics, D’FTMK Tech Day 2024</li>
-<li>Secretary of Technical and Multimedia, School Attack programme with GPMS</li>
-</ul></div></section>
+</section>
 
-<section id="certifications"><div class="wrap">
-<h2>Certifications</h2>
-<div class="certs">
-<article class="cert">
-<button type="button" class="cert-shot" data-src="certs/agentic-ai-for-all.webp" data-pdf="certs/agentic-ai-for-all.pdf" data-title="Agentic AI for All" data-w="1600" data-h="1133" aria-label="Enlarge Agentic AI for All certificate">
-<img src="certs/agentic-ai-for-all.webp" alt="Certificate of completion for Agentic AI for All issued by Ministry of Digital, Malaysia" width="1600" height="1133" loading="lazy">
-</button>
-<h3>Agentic AI for All</h3>
-<p class="stack mono">Ministry of Digital, Malaysia · 2 Hours</p>
-<p class="desc">Covers AI agents, prompt engineering, workflow automation, responsible AI practices, and workplace AI tools.</p>
-<div class="cert-meta mono"><span>25 Dec 2026</span><span>Click preview to enlarge</span></div>
-</article>
-<article class="cert">
-<button type="button" class="cert-shot" data-src="certs/ai-nation-2030.webp" data-pdf="certs/ai-nation-2030.pdf" data-title="AI Nation 2030: The MADANI Approach" data-w="1600" data-h="1132" aria-label="Enlarge AI Nation 2030: The MADANI Approach certificate">
-<img src="certs/ai-nation-2030.webp" alt="Certificate of completion for AI Nation 2030: The MADANI Approach issued by Ministry of Digital, Malaysia" width="1600" height="1132" loading="lazy">
-</button>
-<h3>AI Nation 2030: The MADANI Approach</h3>
-<p class="stack mono">Ministry of Digital, Malaysia · 30 Mins</p>
-<p class="desc">Covers Malaysia’s AI vision, MADANI values, and responsible AI adoption.</p>
-<div class="cert-meta mono"><span>25 Dec 2026</span><span>Click preview to enlarge</span></div>
-</article>
-<article class="cert">
-<button type="button" class="cert-shot" data-src="certs/understanding-digital-transformation.webp" data-pdf="certs/understanding-digital-transformation.pdf" data-title="Understanding Digital Transformation" data-w="1600" data-h="1237" aria-label="Enlarge Understanding Digital Transformation certificate">
-<img src="certs/understanding-digital-transformation.webp" alt="Course certificate for Understanding Digital Transformation authorized by MyDIGITAL Corporation through Coursera" width="1600" height="1237" loading="lazy">
-</button>
-<h3>Understanding Digital Transformation</h3>
-<p class="stack mono">MyDIGITAL Corporation · Coursera (Rakyat Digital)</p>
-<p class="desc">Online course authorized by MyDIGITAL Corporation and offered through Coursera, endorsed by the Ministry of Digital, Malaysia.</p>
-<div class="cert-meta mono"><span>25 Dec 2026</span><a href="https://coursera.org/verify/BVM6SY0SZQFN" target="_blank" rel="noopener">Verify</a></div>
-</article>
+<section id="experience">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Experience</h2>
+    <span class="sec-meta mono">Industrial Internship</span>
+  </div>
+  <article class="exp">
+    <div class="exp-head">
+      <h3>Technical Assistant (Internship)</h3>
+      <div class="exp-right">
+        <span class="status mono"><span class="status-dot" aria-hidden="true"></span>Ongoing</span>
+        <span class="when mono">28 Sep 2026 – 12 Mar 2027</span>
+      </div>
+    </div>
+    <p class="subline mono">CET Development SDN. BHD. · Hospital Sungai Buloh</p>
+    <ul>
+      <li>Assist with hardware and software troubleshooting for devices on-site.</li>
+      <li>Maintain devices at the Hospital Sungai Buloh site to keep equipment in working order.</li>
+      <li>Handle technical and operational documentation work.</li>
+    </ul>
+  </article>
 </div>
-<dialog id="cert-dlg" aria-labelledby="dlg-title">
-<div class="dlg-bar">
-<strong id="dlg-title"></strong>
-<div class="dlg-actions"><a id="dlg-dl" class="mono" download>Download PDF</a><button type="button" id="dlg-close" autofocus aria-label="Close certificate preview">Close</button></div>
-</div>
-<div class="dlg-body"><img id="dlg-img" alt="" width="1600" height="1133"></div>
-</dialog>
-</div></section>
+</section>
 
-<section id="contact"><div class="wrap">
-<h2>Contact</h2>
-<p>Based in Batu Caves, Selangor.</p>
-<p class="mail"><a href="mailto:danielhakimi.zamani@gmail.com">danielhakimi.zamani@gmail.com</a></p>
-<p><a href="https://github.com/Ky-mee" target="_blank" rel="noopener">github.com/Ky-mee</a></p>
-</div></section>
-<footer><div class="wrap">© 2026 Daniel Aiman Hakimi bin Mohd Zamani</div></footer>
+<section id="projects">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Projects</h2>
+    <span id="proj-count" class="sec-meta mono" aria-live="polite">6 of 6 shown</span>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
+  <div class="proj-grid">
+    <article class="proj" data-tags="Python">
+      <div class="proj-top">
+        <span class="when mono">Dec 2026</span>
+        <a class="proj-link mono" href="https://github.com/Ky-mee/CM" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <h3>Corrective Maintenance Management System (CM)</h3>
+      <p class="desc">Self-hosted web system for recording corrective maintenance service forms, mapping custom PDF templates, importing item catalogs, and generating monthly Excel and PDF claim reports.</p>
+      <ul class="tags mono"><li>Python</li><li>Flask</li><li>SQLite</li><li>JavaScript</li><li>Docker</li></ul>
+    </article>
+
+    <article class="proj" data-tags="Node.js">
+      <div class="proj-top">
+        <span class="when mono">Dec 2026</span>
+        <a class="proj-link mono" href="https://github.com/Ky-mee/ARS" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <h3>Attendance Record System (ARS)</h3>
+      <p class="desc">Lightweight self-hosted web app with zero npm dependencies for tracking monthly staff attendance, shift schedules, and overtime, with role-based access and formatted Excel/CSV exports.</p>
+      <ul class="tags mono"><li>Node.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Docker</li></ul>
+    </article>
+
+    <article class="proj" data-tags="React">
+      <div class="proj-top">
+        <span class="when mono">Nov 2026</span>
+        <a class="proj-link mono" href="https://github.com/Ky-mee/HandSaid" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <h3>HandSaid Sign Language Studio</h3>
+      <p class="desc">Offline-ready sign language learning PWA with a 3D signing coach, live webcam hand-tracking feedback, BIM and ASL packs (152 signs), a 32-language World Atlas, and a custom sign studio recorder.</p>
+      <ul class="tags mono"><li>React</li><li>TypeScript</li><li>Vite</li><li>Three.js</li><li>MediaPipe</li></ul>
+    </article>
+
+    <article class="proj" data-tags="Flutter Firebase">
+      <div class="proj-top">
+        <span class="when mono">Mar 2026 – Jun 2026 · Final Year Project</span>
+        <a class="proj-link mono" href="https://github.com/Ky-mee/pocket-plan" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <h3>PocketPlan</h3>
+      <p class="desc">Cross-platform personal finance and budgeting app with flexible split budgeting (starting at 50/30/20), a Gemini AI financial advisor, fuzzy-logic spending forecasts, and budget-aware nearby food discovery.</p>
+      <ul class="tags mono"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Google Gemini</li><li>Cloudflare Workers</li></ul>
+    </article>
+
+    <article class="proj" data-tags="React Python Supabase">
+      <div class="proj-top">
+        <span class="when mono">Sep 2025 – Jan 2026 · Team of 5</span>
+      </div>
+      <h3>Ipetro Visual Inspection Reporting System</h3>
+      <p class="desc">Full-stack web app for oil and gas pressure vessel inspections across 10+ assessment modules, with photo defect annotation that cut manual documentation time by 50%.</p>
+      <ul class="tags mono"><li>React Native</li><li>Python</li><li>Supabase</li></ul>
+    </article>
+
+    <article class="proj" data-tags="React Firebase">
+      <div class="proj-top">
+        <span class="when mono">Oct 2025 – Jan 2026 · Team of 5</span>
+      </div>
+      <h3>Lost and Found UTeM</h3>
+      <p class="desc">Campus-wide Android app for 15,000+ UTeM students across 10+ buildings with real-time item reports, keyword search, push notifications, and Firebase role-based claim verification.</p>
+      <ul class="tags mono"><li>React Native</li><li>Kotlin</li><li>Firebase</li><li>Android Studio</li></ul>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Skills</h2>
+    <span class="sec-meta mono">Technical Stack</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3 class="mono">Languages</h3>
+      <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>PHP</li><li>Java</li><li>C++</li><li>Python</li><li>Kotlin</li><li>Dart</li><li>SQL</li><li>PostgreSQL</li></ul>
+    </div>
+    <div class="skill-group">
+      <h3 class="mono">Frameworks</h3>
+      <ul class="chips"><li>React</li><li>React Native</li><li>Next.js</li><li>Flutter</li><li>Flask</li><li>Node.js</li><li>Git</li></ul>
+    </div>
+    <div class="skill-group">
+      <h3 class="mono">Tools</h3>
+      <ul class="chips"><li>VS Code</li><li>Android Studio</li><li>Docker</li><li>SQLite</li><li>Vite</li><li>XAMPP</li><li>phpMyAdmin</li><li>Firebase</li><li>Supabase</li><li>GitHub</li></ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Education</h2>
+    <span class="sec-meta mono">Academic &amp; Leadership</span>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3>Universiti Teknikal Malaysia Melaka</h3>
+      <p class="edu-deg">Bachelor of Computer Science (Software Development) with Honours</p>
+      <div class="edu-foot mono"><span>Oct 2023 – present</span><span class="cgpa">CGPA 3.34</span></div>
+    </div>
+    <div class="edu-card">
+      <h3>Malacca Matriculation College</h3>
+      <p class="edu-deg">Physical Science</p>
+      <div class="edu-foot mono"><span>Jul 2021 – May 2023</span><span class="cgpa">CGPA 3.00</span></div>
+    </div>
+  </div>
+
+  <div class="lead-block">
+    <h3>Leadership</h3>
+    <ul class="lead-list">
+      <li><span class="lead-role">Vice Multimedia 1, Exco Multimedia</span><span class="lead-org">Gabungan Pelajar Melayu Semenanjung (GPMS)</span></li>
+      <li><span class="lead-role">Secretary of Technical and Logistics</span><span class="lead-org">D’FTMK Tech Day 2024</span></li>
+      <li><span class="lead-role">Secretary of Technical and Multimedia</span><span class="lead-org">School Attack programme with GPMS</span></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="certifications">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Certifications</h2>
+    <span class="sec-meta mono">3 credentials</span>
+  </div>
+  <div class="certs">
+    <article class="cert">
+      <button type="button" class="cert-shot" data-src="certs/agentic-ai-for-all.webp" data-pdf="certs/agentic-ai-for-all.pdf" data-title="Agentic AI for All" data-w="1600" data-h="1133" aria-label="Enlarge Agentic AI for All certificate">
+        <img src="certs/agentic-ai-for-all.webp" alt="Certificate of completion for Agentic AI for All issued by Ministry of Digital, Malaysia" width="1600" height="1133" loading="lazy">
+      </button>
+      <h3>Agentic AI for All</h3>
+      <p class="subline mono">Ministry of Digital, Malaysia · 2 Hours</p>
+      <p class="desc">Covers AI agents, prompt engineering, workflow automation, responsible AI practices, and workplace AI tools.</p>
+      <div class="cert-meta mono"><span>25 Dec 2026</span><span>Select preview to enlarge</span></div>
+    </article>
+
+    <article class="cert">
+      <button type="button" class="cert-shot" data-src="certs/ai-nation-2030.webp" data-pdf="certs/ai-nation-2030.pdf" data-title="AI Nation 2030: The MADANI Approach" data-w="1600" data-h="1132" aria-label="Enlarge AI Nation 2030: The MADANI Approach certificate">
+        <img src="certs/ai-nation-2030.webp" alt="Certificate of completion for AI Nation 2030: The MADANI Approach issued by Ministry of Digital, Malaysia" width="1600" height="1132" loading="lazy">
+      </button>
+      <h3>AI Nation 2030: The MADANI Approach</h3>
+      <p class="subline mono">Ministry of Digital, Malaysia · 30 Mins</p>
+      <p class="desc">Covers Malaysia’s AI vision, MADANI values, and responsible AI adoption.</p>
+      <div class="cert-meta mono"><span>25 Dec 2026</span><span>Select preview to enlarge</span></div>
+    </article>
+
+    <article class="cert">
+      <button type="button" class="cert-shot" data-src="certs/understanding-digital-transformation.webp" data-pdf="certs/understanding-digital-transformation.pdf" data-title="Understanding Digital Transformation" data-w="1600" data-h="1237" aria-label="Enlarge Understanding Digital Transformation certificate">
+        <img src="certs/understanding-digital-transformation.webp" alt="Course certificate for Understanding Digital Transformation authorized by MyDIGITAL Corporation through Coursera" width="1600" height="1237" loading="lazy">
+      </button>
+      <h3>Understanding Digital Transformation</h3>
+      <p class="subline mono">MyDIGITAL Corporation · Coursera (Rakyat Digital)</p>
+      <p class="desc">Online course authorized by MyDIGITAL Corporation and offered through Coursera, endorsed by the Ministry of Digital, Malaysia.</p>
+      <div class="cert-meta mono"><span>25 Dec 2026</span><a href="https://coursera.org/verify/BVM6SY0SZQFN" target="_blank" rel="noopener">Verify</a></div>
+    </article>
+  </div>
+
+  <dialog id="cert-dlg" aria-labelledby="dlg-title">
+    <div class="dlg-bar">
+      <span id="dlg-title" class="dlg-title"></span>
+      <div class="dlg-actions">
+        <a id="dlg-dl" class="mono" download>Download PDF</a>
+        <button type="button" id="dlg-close" autofocus aria-label="Close certificate preview">Close</button>
+      </div>
+    </div>
+    <div class="dlg-body"><img id="dlg-img" alt="" width="1600" height="1133"></div>
+  </dialog>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+  <div class="sec-head">
+    <h2>Contact</h2>
+    <span class="sec-meta mono">Direct Reach</span>
+  </div>
+  <div class="contact-card">
+    <div>
+      <p class="contact-loc mono">Based in Batu Caves, Selangor</p>
+      <a class="mail" href="mailto:danielhakimi.zamani@gmail.com">danielhakimi.zamani@gmail.com</a>
+    </div>
+    <div class="contact-actions">
+      <button type="button" id="copy-email" aria-live="polite">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span id="copy-lbl">Copy email</span>
+      </button>
+      <a href="https://github.com/Ky-mee" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        <span>github.com/Ky-mee</span>
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap foot-inner">
+  <span>© 2026 Daniel Aiman Hakimi bin Mohd Zamani</span>
+  <a class="foot-top mono" href="#top">Back to top</a>
+</div>
+</footer>
 
 <script>
 (function(){
 var root=document.documentElement,out=document.getElementById("out"),inp=document.getElementById("cmd");
-function dark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
-document.getElementById("theme").onclick=function(){root.dataset.theme=dark()?"light":"dark"};
+var themeBtn=document.getElementById("theme"),themeLbl=document.getElementById("theme-lbl"),themeIco=document.getElementById("theme-ico");
+function isDark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function syncThemeUI(){
+  var d=isDark();
+  themeBtn.setAttribute("aria-pressed",String(d));
+  themeBtn.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme");
+  themeLbl.textContent=d?"Light":"Dark";
+  themeIco.innerHTML=d
+    ?'<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+}
+syncThemeUI();
+themeBtn.onclick=function(){
+  var next=isDark()?"light":"dark";
+  root.dataset.theme=next;
+  try{localStorage.setItem("theme",next)}catch(e){}
+  syncThemeUI();
+};
+
+var menuBtn=document.getElementById("menu-btn"),navMenu=document.getElementById("nav-menu");
+function closeMenu(){navMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.onclick=function(){
+  var open=navMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",String(open));
+};
+[].forEach.call(navMenu.querySelectorAll("a"),function(a){a.onclick=closeMenu});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&navMenu.classList.contains("open")){closeMenu();menuBtn.focus()}});
+
+var navAnchors=[].slice.call(navMenu.querySelectorAll("a[href^='#']"));
+if("IntersectionObserver" in window){
+  var navIo=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var id="#"+en.target.id;
+        navAnchors.forEach(function(a){
+          if(a.getAttribute("href")===id)a.setAttribute("aria-current","location");
+          else a.removeAttribute("aria-current");
+        });
+      }
+    });
+  },{rootMargin:"-25% 0px -65% 0px"});
+  [].forEach.call(document.querySelectorAll("main section[id]"),function(s){navIo.observe(s)});
+}
+
 var C={
-help:["Commands: whoami, experience, skills, projects, education, certifications, contact, clear","Click a button below or type a command."],
-whoami:["Daniel Aiman Hakimi bin Mohd Zamani","Technical Assistant Intern, CET Development SDN. BHD. (Hospital Sungai Buloh)","Software developer, Batu Caves, Selangor","Computer Science (Software Development), UTeM","Languages spoken: Malay, English"],
-experience:["Technical Assistant (Internship), CET Development SDN. BHD.","Site  : Hospital Sungai Buloh","Period: 28 Sep 2026 - 12 Mar 2027 (Ongoing)","Scope : Hardware/software device issues, device maintenance, documentation"],
-skills:["Languages : HTML CSS JavaScript TypeScript PHP Java C++ Python Kotlin Dart SQL PostgreSQL","Frameworks: React, React Native, Next.js, Flutter, Flask, Node.js, Git","Tools     : VS Code, Android Studio, Docker, SQLite, Vite, XAMPP, phpMyAdmin, Firebase, Supabase, GitHub"],
-projects:["1. CM: Self-hosted Flask/SQLite corrective maintenance & PDF/Excel reporting system","2. ARS: Zero-dependency Node.js staff attendance, shift & overtime web app","3. HandSaid: React/TypeScript sign language PWA with MediaPipe camera coaching","4. PocketPlan: Flutter budgeting app with Gemini AI advisor & spending forecasts","5. Ipetro: Vessel inspection reporting web app, cut documentation time by 50%","6. Lost and Found UTeM: Campus Android app for 15,000+ students"],
-education:["UTeM: BCS (Software Development) with Honours, CGPA 3.34","Malacca Matriculation College: Physical Science, CGPA 3.00"],
-certifications:["1. Agentic AI for All (Ministry of Digital, Malaysia - Dec 2026)","2. AI Nation 2030: The MADANI Approach (Ministry of Digital, Malaysia - Dec 2026)","3. Understanding Digital Transformation (MyDIGITAL Corp / Coursera - Dec 2026)"],
-contact:["Email : danielhakimi.zamani@gmail.com","GitHub: github.com/Ky-mee"]};
-var seq=0;function line(t,cls){var d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;d.style.animationDelay=(seq++*70)+"ms";out.appendChild(d)}
-function run(raw){var c=raw.trim().toLowerCase();if(!c)return;seq=0;
-if(c==="clear"){out.textContent="";return}
-line("$ "+raw.trim(),"c");
-if(C[c])C[c].forEach(function(t){line(t)});else line("command not found: "+c+". Type help.","k");
-out.scrollTop=out.scrollHeight}
+  help:["Commands: whoami, experience, skills, projects, education, certifications, contact, clear","Select a button below or type a command."],
+  whoami:["Daniel Aiman Hakimi bin Mohd Zamani","Technical Assistant Intern, CET Development SDN. BHD. (Hospital Sungai Buloh)","Software developer, Batu Caves, Selangor","Computer Science (Software Development), UTeM","Languages spoken: Malay, English"],
+  experience:["Technical Assistant (Internship), CET Development SDN. BHD.","Site  : Hospital Sungai Buloh","Period: 28 Sep 2026 - 12 Mar 2027 (Ongoing)","Scope : Hardware/software troubleshooting, device maintenance, documentation"],
+  skills:["Languages : HTML, CSS, JavaScript, TypeScript, PHP, Java, C++, Python, Kotlin, Dart, SQL, PostgreSQL","Frameworks: React, React Native, Next.js, Flutter, Flask, Node.js, Git","Tools     : VS Code, Android Studio, Docker, SQLite, Vite, XAMPP, phpMyAdmin, Firebase, Supabase, GitHub"],
+  projects:["1. CM: Self-hosted Flask/SQLite corrective maintenance & PDF/Excel reporting system","2. ARS: Zero-dependency Node.js staff attendance, shift & overtime web app","3. HandSaid: React/TypeScript sign language PWA with MediaPipe camera coaching","4. PocketPlan: Flutter budgeting app with Gemini AI advisor & spending forecasts","5. Ipetro: Vessel inspection reporting web app, cut documentation time by 50%","6. Lost and Found UTeM: Campus Android app for 15,000+ students"],
+  education:["UTeM: BCS (Software Development) with Honours, CGPA 3.34","Malacca Matriculation College: Physical Science, CGPA 3.00"],
+  certifications:["1. Agentic AI for All (Ministry of Digital, Malaysia - Dec 2026)","2. AI Nation 2030: The MADANI Approach (Ministry of Digital, Malaysia - Dec 2026)","3. Understanding Digital Transformation (MyDIGITAL Corp / Coursera - Dec 2026)"],
+  contact:["Email : danielhakimi.zamani@gmail.com","GitHub: github.com/Ky-mee"]
+};
+function line(t,cls){var d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;out.appendChild(d)}
+function run(raw){
+  var c=raw.trim().toLowerCase();if(!c)return;
+  if(c==="clear"){out.textContent="";return}
+  line("$ "+raw.trim(),"c");
+  if(C[c])C[c].forEach(function(t){line(t)});
+  else line("command not found: "+c+". Type help.","k");
+  out.scrollTop=out.scrollHeight;
+}
 document.getElementById("f").onsubmit=function(e){e.preventDefault();run(inp.value);inp.value=""};
 var q=document.getElementById("quick");
-["help","whoami","experience","skills","projects","contact","clear"].forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){run(n)};q.appendChild(b)});
-setTimeout(function(){run("whoami")},700);setTimeout(function(){run("help")},1900);
-var ps=[].slice.call(document.querySelectorAll(".proj")),fl=document.getElementById("filters");
-["All","Python","Node.js","React","Flutter","Firebase","Supabase"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t==="All");
-b.onclick=function(){[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});ps.forEach(function(p){p.hidden=!(t==="All"||p.dataset.tags.split(" ").indexOf(t)>-1)})};fl.appendChild(b)});
-var dlg=document.getElementById("cert-dlg"),dImg=document.getElementById("dlg-img"),dTit=document.getElementById("dlg-title"),dDl=document.getElementById("dlg-dl");
-[].forEach.call(document.querySelectorAll(".cert-shot"),function(btn){btn.onclick=function(){dTit.textContent=btn.dataset.title;dImg.src=btn.dataset.src;dImg.alt=btn.dataset.title+" certificate";dImg.width=btn.dataset.w;dImg.height=btn.dataset.h;dDl.href=btn.dataset.pdf;dlg.showModal()}});
+["help","whoami","experience","skills","projects","contact","clear"].forEach(function(n){
+  var b=document.createElement("button");b.type="button";b.textContent=n;
+  b.onclick=function(){run(n)};q.appendChild(b);
+});
+run("whoami");run("help");
+
+var ps=[].slice.call(document.querySelectorAll(".proj")),fl=document.getElementById("filters"),pCount=document.getElementById("proj-count");
+["All","Python","Node.js","React","Flutter","Firebase","Supabase"].forEach(function(t){
+  var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",String(t==="All"));
+  b.onclick=function(){
+    [].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",String(x===b))});
+    var shown=0;
+    ps.forEach(function(p){
+      var match=t==="All"||p.dataset.tags.split(" ").indexOf(t)>-1;
+      p.hidden=!match;
+      if(match)shown++;
+    });
+    pCount.textContent=shown+" of "+ps.length+" shown";
+  };
+  fl.appendChild(b);
+});
+
+var dlg=document.getElementById("cert-dlg"),dImg=document.getElementById("dlg-img"),dTit=document.getElementById("dlg-title"),dDl=document.getElementById("dlg-dl"),lastTrigger=null;
+[].forEach.call(document.querySelectorAll(".cert-shot"),function(btn){
+  btn.onclick=function(){
+    lastTrigger=btn;
+    dTit.textContent=btn.dataset.title;
+    dImg.src=btn.dataset.src;
+    dImg.alt=btn.dataset.title+" certificate";
+    dImg.width=btn.dataset.w;
+    dImg.height=btn.dataset.h;
+    dDl.href=btn.dataset.pdf;
+    dlg.showModal();
+  };
+});
 document.getElementById("dlg-close").onclick=function(){dlg.close()};
 dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("js");
-var els=[].slice.call(document.querySelectorAll("section h2,.about,.exp,.proj,.cert,.chips,.edu div,.list li,.mail"));
-els.forEach(function(e){e.classList.add("rv")});
-[].forEach.call(document.querySelectorAll(".chips li"),function(l,i){l.style.setProperty("--i",i%12)});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});
-els.forEach(function(e){io.observe(e)});
-if(matchMedia("(hover:hover) and (pointer:fine)").matches){root.classList.add("cur");
-var dot=document.createElement("div"),ring=document.createElement("div");dot.id="dot";ring.id="ring";document.body.appendChild(dot);document.body.appendChild(ring);
-var mx=0,my=0,rx=0,ry=0,seen=false;
-addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;if(!seen){seen=true;rx=mx;ry=my;dot.style.opacity=1;ring.style.opacity=1}
-dot.style.transform="translate("+mx+"px,"+my+"px)";
-ring.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,input,.chips li")))});
-(function f(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform="translate("+rx+"px,"+ry+"px)";requestAnimationFrame(f)})();
-}}
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-var cv=document.createElement("canvas");cv.id="bg";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);
-var cx=cv.getContext("2d"),W,H,P=[],pm={x:-999,y:-999},col="56,189,248",tick=0;
-function size(){var r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
-var n=Math.min(90,Math.round(W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
-function rgb(){var h=getComputedStyle(root).getPropertyValue("--acc").trim();if(h[0]==="#"){if(h.length===4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];col=parseInt(h.slice(1,3),16)+","+parseInt(h.slice(3,5),16)+","+parseInt(h.slice(5,7),16)}}
-addEventListener("resize",size);addEventListener("mousemove",function(e){pm.x=e.clientX;pm.y=e.clientY});
-function draw(){if(tick++%30===0)rgb();cx.clearRect(0,0,W,H);
-for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
-var dx=a.x-pm.x,dy=a.y-pm.y,dm=Math.sqrt(dx*dx+dy*dy);if(dm<90&&dm>0){a.x+=dx/dm*.8;a.y+=dy/dm*.8}
-cx.fillStyle="rgba("+col+",.5)";cx.beginPath();cx.arc(a.x,a.y,1.8,0,6.283);cx.fill();
-for(var j=i+1;j<P.length;j++){var b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle="rgba("+col+","+(.22*(1-d/130))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
-var m=Math.hypot(a.x-pm.x,a.y-pm.y);if(m<160){cx.strokeStyle="rgba("+col+","+(.4*(1-m/160))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(pm.x,pm.y);cx.stroke()}}
-requestAnimationFrame(draw)}
-size();draw()}
+dlg.addEventListener("close",function(){if(lastTrigger)lastTrigger.focus()});
+
+var copyBtn=document.getElementById("copy-email"),copyLbl=document.getElementById("copy-lbl"),copyTimer=null;
+copyBtn.onclick=function(){
+  var email="danielhakimi.zamani@gmail.com";
+  function done(ok){
+    copyLbl.textContent=ok?"Copied":"Copy failed";
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(function(){copyLbl.textContent="Copy email"},2000);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(function(){done(true)},function(){done(false)});
+  }else{
+    try{
+      var ta=document.createElement("textarea");ta.value=email;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);done(true);
+    }catch(err){done(false)}
+  }
+};
 })();
 </script>
 </body>
