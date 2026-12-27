@@ -146,9 +146,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .intro-shutter{
   position:absolute;left:0;right:0;height:50.5%;
   background:#04070F;z-index:0;
-  transition:transform .32s var(--shutter-ease);
+  transition:transform .58s var(--shutter-ease);
 }
-#intro.extended .intro-shutter{transition:transform .46s var(--shutter-ease)}
 :root[data-theme="light"] .intro-shutter{background:#EAF0F7}
 .intro-top{top:0;border-bottom:1px solid #16233A}
 .intro-bot{bottom:0;border-top:1px solid #16233A}
@@ -163,7 +162,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .intro-bot::after{top:-1px}
 #intro.exiting .intro-top{transform:translateY(-102%)}
 #intro.exiting .intro-bot{transform:translateY(102%)}
-#intro.exiting .intro-core{opacity:0;transform:scale(.96);transition:opacity .2s ease,transform .2s ease}
+#intro.exiting .intro-core{opacity:0;transform:scale(.96);transition:opacity .28s ease,transform .28s ease}
 #intro.exiting{pointer-events:none}
 .intro-core{
   position:relative;z-index:2;width:min(480px,88vw);
@@ -178,7 +177,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .intro-svg{width:34px;height:34px;color:#22D3EE;flex-shrink:0}
 .intro-svg path,.intro-svg rect,.intro-svg polyline,.intro-svg line{
   stroke-dasharray:120;stroke-dashoffset:120;
-  animation:drawStroke .45s var(--ease) forwards;
+}
+#intro.draw .intro-svg path,#intro.draw .intro-svg rect,#intro.draw .intro-svg polyline,#intro.draw .intro-svg line{
+  animation:drawStroke .8s var(--ease) forwards;
 }
 @keyframes drawStroke{to{stroke-dashoffset:0}}
 .intro-id{font-size:13.5px;font-weight:600;color:#F1F5F9}
@@ -188,7 +189,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 }
 .intro-line{
   display:flex;gap:10px;opacity:0;transform:translateY(5px);
-  transition:opacity .18s var(--ease),transform .18s var(--ease);
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
 }
 .intro-line.on{opacity:1;transform:none}
 .intro-tag{color:#22D3EE;flex-shrink:0}
@@ -1247,16 +1248,16 @@ function animateHeroCascade(){
   var targets=[document.querySelector(".hero-lead"),document.querySelector(".telemetry"),document.querySelector(".cta"),document.querySelector(".term-shell")];
   targets.forEach(function(el,idx){
     if(!el)return;
-    el.animate([{opacity:0.45,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:360,delay:idx*55,easing:"cubic-bezier(0.16,1,0.3,1)"});
+    el.animate([{opacity:0.45,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:460,delay:idx*70,easing:"cubic-bezier(0.16,1,0.3,1)"});
   });
   if(typeof pulseSignal==="function")pulseSignal();
 }
-function finishIntro(immediate,shutterMs){
+function finishIntro(immediate){
   clearIntroTimers();
   if(!introRunning&&!root.classList.contains("intro-active"))return;
   introRunning=false;
   if(immediate){
-    introEl.classList.remove("exiting");
+    introEl.classList.remove("exiting","draw");
     root.classList.remove("intro-active");
     return;
   }
@@ -1265,22 +1266,23 @@ function finishIntro(immediate,shutterMs){
   animateHeroCascade();
   if(typeof emitPing==="function")emitPing(W*0.5,H*0.36);
   introTimers.push(setTimeout(function(){
-    introEl.classList.remove("exiting");
+    introEl.classList.remove("exiting","draw");
     root.classList.remove("intro-active");
-  },shutterMs||340));
+  },600));
 }
-function playIntro(extended){
+function playIntro(){
   if(reduced)return;
   clearIntroTimers();
   introRunning=true;
-  introEl.classList.remove("exiting");
-  introEl.classList.toggle("extended",!!extended);
+  introEl.classList.remove("exiting","draw");
   root.classList.add("intro-active");
+  void introEl.offsetWidth;
+  introEl.classList.add("draw");
   introLines.forEach(function(l){l.classList.remove("on")});
   introFill.style.transform="scaleX(0)";
   introState.textContent="INIT";
-  var dur=extended?980:360,hold=extended?110:25,shutter=extended?460:260;
-  var delays=extended?[90,330,590]:[20,110,210];
+  var dur=1600,hold=280;
+  var delays=[180,640,1120];
   introLines.forEach(function(l,i){
     introTimers.push(setTimeout(function(){l.classList.add("on")},delays[i]));
   });
@@ -1288,14 +1290,14 @@ function playIntro(extended){
   (function step(now){
     if(!introRunning)return;
     var p=Math.min(1,(now-start)/dur);
-    var eased=1-Math.pow(1-p,2.4);
+    var eased=1-Math.pow(1-p,2.2);
     introFill.style.transform="scaleX("+eased.toFixed(4)+")";
-    introState.textContent=p<0.34?"INIT":p<0.68?"MOUNT":p<0.95?"SYNC":"READY";
+    introState.textContent=p<0.30?"INIT":p<0.65?"MOUNT":p<0.95?"SYNC":"READY";
     if(p<1)introRaf=requestAnimationFrame(step);
     else{
       introRaf=0;
       introState.textContent="READY";
-      introTimers.push(setTimeout(function(){finishIntro(false,shutter)},hold));
+      introTimers.push(setTimeout(function(){finishIntro(false)},hold));
     }
   })(start);
 }
@@ -1303,7 +1305,7 @@ document.getElementById("intro-skip").onclick=function(){finishIntro(true)};
 document.getElementById("replay-intro").onclick=function(){
   if(reduced)return;
   window.scrollTo({top:0,behavior:"auto"});
-  playIntro(true);
+  playIntro();
 };
 
 /* 4. Live MYT (UTC+8) Telemetry Clock */
@@ -1364,7 +1366,7 @@ var heroName=document.getElementById("hero-name");
 function runHeroDecode(){
   if(!motionOn){heroName.innerHTML="Daniel Aiman<br>Hakimi";return;}
   var targetLines=["Daniel Aiman","Hakimi"],glyphs="01ABCDEF#$_<>";
-  var frame=0,totalFrames=14;
+  var frame=0,totalFrames=24;
   (function decode(){
     frame++;
     var prog=frame/totalFrames;
@@ -1519,7 +1521,7 @@ document.addEventListener("visibilitychange",function(){
 });
 
 /* Launch intro on initial load (skipped automatically under prefers-reduced-motion) */
-if(motionOn)playIntro(false);
+if(motionOn)playIntro();
 
 /* 8. Supercharged Interactive IT Console */
 var out=document.getElementById("out"),inp=document.getElementById("cmd"),sigBars=document.getElementById("sig-bars"),sigTimer=null;
@@ -1613,7 +1615,7 @@ function run(raw){
   if(c==="clear"){out.textContent="";return;}
   line("$ "+trimmed,"c");
   if(c==="ping"){runPing();return;}
-  if(c==="intro"){playIntro(true);line("Replaying boot sequence...","k");return;}
+  if(c==="intro"){playIntro();line("Replaying boot sequence...","k");return;}
   if(c==="theme"){toggleTheme();line("Theme switched to "+(isLight()?"light":"dark")+".","k");return;}
   if(c==="goto"&&parts[1]){
     var sec=document.getElementById(parts[1]);
