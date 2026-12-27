@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniel Aiman Hakimi — Software Developer</title>
-<meta name="description" content="Software developer building mobile and web apps with Flutter, React Native and Firebase.">
+<meta name="description" content="Software developer building mobile and web apps with Flutter, React, Python, Node.js, and Firebase.">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--ink:#0b1220;--mut:#4d5b73;--line:#d5dce8;--acc:#0369a1;--ok:#15803d;--warn:#b45309;
@@ -50,13 +50,14 @@ h2::before{content:"~/";color:var(--acc);font-family:"JetBrains Mono",monospace;
 .about{max-width:62ch;font-size:1.1rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filters button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.proj{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
+.proj,.exp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
 .proj[hidden]{display:none}
-.proj header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.proj h3{font-size:1.3rem}
+.proj header,.exp header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj h3,.exp h3{font-size:1.3rem}
 .when,.stack{color:var(--mut);font-size:14px}
 .stack{margin:6px 0 10px}
-.proj ul{margin:0;padding-left:20px}.proj li{margin:5px 0;max-width:75ch}
+.proj .desc,.exp .desc{margin:0;max-width:75ch}
+.proj ul,.exp ul{margin:0;padding-left:20px}.proj li,.exp li{margin:5px 0;max-width:75ch}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .skills h3{font-size:1.05rem;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
@@ -89,12 +90,12 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 #ring{width:34px;height:34px;border:2px solid var(--acc);margin:-17px 0 0 -17px;transition:width .2s,height .2s,margin .2s,background .2s}
 #ring.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .wrap>div:first-child>*,.term{opacity:1}}
-@media(max-width:800px){.hero .wrap,.skills,.edu{grid-template-columns:1fr}nav ul{gap:12px;font-size:14px}.hero{padding-top:32px}}
+@media(max-width:800px){.hero .wrap,.skills,.edu{grid-template-columns:1fr}nav .wrap{height:auto;flex-wrap:wrap;padding:10px 24px}nav ul{flex-wrap:wrap;gap:12px;font-size:14px}.hero{padding-top:32px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b class="mono">daniel@portfolio</b>
-<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
 <button id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -113,49 +114,69 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 
 <section id="about"><div class="wrap">
 <h2>About</h2>
-<p class="about">I’m a Bachelor of Computer Science (Software Development) with Honours student at Universiti Teknikal Malaysia Melaka. I work across web and mobile development, from Flutter and React Native apps to Firebase and Supabase back ends, and I use visualization tools to make data easy to read. I’m fluent in Malay and English.</p>
+<p class="about">I’m a Bachelor of Computer Science (Software Development) with Honours student at Universiti Teknikal Malaysia Melaka, currently completing my industrial internship as a Technical Assistant with CET Development SDN. BHD. at Hospital Sungai Buloh. I build web and mobile applications using Flutter, React, Python, and Node.js, backed by Firebase, Supabase, and SQLite. I’m fluent in Malay and English.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<article class="exp">
+<header><h3>Technical Assistant (Internship)</h3><span class="when mono">28 Sep 2026 – 12 Mar 2027 · Ongoing</span></header>
+<p class="stack mono">CET Development SDN. BHD. · Hospital Sungai Buloh</p>
+<ul>
+<li>Assist with hardware and software troubleshooting for devices on-site.</li>
+<li>Maintain devices at the Hospital Sungai Buloh site to keep equipment in working order.</li>
+<li>Handle technical and operational documentation work.</li>
+</ul>
+</article>
 </div></section>
 
 <section id="projects"><div class="wrap">
 <h2>Projects</h2>
 <div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
+<article class="proj" data-tags="Python">
+<header><h3>Corrective Maintenance Management System (CM)</h3><span class="when mono">Dec 2026 · <a href="https://github.com/Ky-mee/CM" target="_blank" rel="noopener">GitHub</a></span></header>
+<p class="stack mono">Python, Flask, SQLite, JavaScript, Docker</p>
+<p class="desc">Self-hosted web system for recording corrective maintenance service forms, mapping custom PDF templates, importing item catalogs, and generating monthly Excel and PDF claim reports.</p>
+</article>
+<article class="proj" data-tags="Node.js">
+<header><h3>Attendance Record System (ARS)</h3><span class="when mono">Dec 2026 · <a href="https://github.com/Ky-mee/ARS" target="_blank" rel="noopener">GitHub</a></span></header>
+<p class="stack mono">Node.js, JavaScript, HTML, CSS, Docker</p>
+<p class="desc">Lightweight self-hosted web app with zero npm dependencies for tracking monthly staff attendance, shift schedules, and overtime, with role-based access and formatted Excel/CSV exports.</p>
+</article>
+<article class="proj" data-tags="React">
+<header><h3>HandSaid Sign Language Studio</h3><span class="when mono">Nov 2026 · <a href="https://github.com/Ky-mee/HandSaid" target="_blank" rel="noopener">GitHub</a></span></header>
+<p class="stack mono">React, TypeScript, Vite, Three.js, MediaPipe</p>
+<p class="desc">Offline-ready sign language learning PWA with a 3D signing coach, live webcam hand-tracking feedback, BIM and ASL packs (152 signs), a 32-language World Atlas, and a custom sign studio recorder.</p>
+</article>
 <article class="proj" data-tags="Flutter Firebase">
-<header><h3>PocketPlan</h3><span class="when mono">Mar 2026 – Jun 2026 · Final Year Project</span></header>
-<p class="stack mono">Flutter, Dart, Firebase, Google Gemini</p>
-<ul>
-<li>Designed and built a cross-platform Android and iOS app that helps university students manage money with the 50/30/20 budgeting rule.</li>
-<li>Added an AI financial advisor, powered by Google Gemini, that gives personalised advice from the user’s live budget and transactions.</li>
-<li>Built an analytics dashboard with interactive charts, category breakdowns and a moving-average model that forecasts future spending.</li>
-</ul></article>
-<article class="proj" data-tags="React Supabase">
+<header><h3>PocketPlan</h3><span class="when mono">Mar 2026 – Jun 2026 · Final Year Project · <a href="https://github.com/Ky-mee/pocket-plan" target="_blank" rel="noopener">GitHub</a></span></header>
+<p class="stack mono">Flutter, Dart, Firebase, Google Gemini, Cloudflare Workers</p>
+<p class="desc">Cross-platform personal finance and budgeting app with flexible split budgeting (starting at 50/30/20), a Gemini AI financial advisor, fuzzy-logic spending forecasts, and budget-aware nearby food discovery.</p>
+</article>
+<article class="proj" data-tags="React Python Supabase">
 <header><h3>Ipetro Visual Inspection Reporting System</h3><span class="when mono">Sep 2025 – Jan 2026 · Team of 5</span></header>
 <p class="stack mono">React Native, Python, Supabase</p>
-<ul>
-<li>Co-developed a full-stack web app for pressure vessel inspections, covering 10+ assessment modules for oil and gas field reports.</li>
-<li>Cut manual documentation time by 50%.</li>
-<li>Built image annotation so inspectors can mark and label defects directly on vessel photos.</li>
-</ul></article>
+<p class="desc">Full-stack web app for oil and gas pressure vessel inspections across 10+ assessment modules, with photo defect annotation that cut manual documentation time by 50%.</p>
+</article>
 <article class="proj" data-tags="React Firebase">
 <header><h3>Lost and Found UTeM</h3><span class="when mono">Oct 2025 – Jan 2026 · Team of 5</span></header>
 <p class="stack mono">React Native, Kotlin, Firebase, Android Studio</p>
-<ul>
-<li>Built a campus-wide Android app with real-time item reports, keyword search and push notifications for UTeM’s 15,000+ students across 10+ buildings.</li>
-<li>Implemented role-based access with Firebase Authentication, secure registration and item-claim verification.</li>
-</ul></article>
+<p class="desc">Campus-wide Android app for 15,000+ UTeM students across 10+ buildings with real-time item reports, keyword search, push notifications, and Firebase role-based claim verification.</p>
+</article>
 </div></section>
 
 <section id="skills"><div class="wrap">
 <h2>Skills</h2>
 <div class="skills">
-<div><h3>Languages</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>C++</li><li>Python</li><li>Kotlin</li><li>Dart</li><li>SQL</li><li>PostgreSQL</li></ul></div>
-<div><h3>Frameworks</h3><ul class="chips"><li>React</li><li>React Native</li><li>Next.js</li><li>Flutter</li><li>Git</li></ul></div>
-<div><h3>Tools</h3><ul class="chips"><li>VS Code</li><li>Android Studio</li><li>XAMPP</li><li>phpMyAdmin</li><li>Firebase</li><li>Supabase</li><li>GitHub</li></ul></div>
+<div><h3>Languages</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>PHP</li><li>Java</li><li>C++</li><li>Python</li><li>Kotlin</li><li>Dart</li><li>SQL</li><li>PostgreSQL</li></ul></div>
+<div><h3>Frameworks</h3><ul class="chips"><li>React</li><li>React Native</li><li>Next.js</li><li>Flutter</li><li>Flask</li><li>Node.js</li><li>Git</li></ul></div>
+<div><h3>Tools</h3><ul class="chips"><li>VS Code</li><li>Android Studio</li><li>Docker</li><li>SQLite</li><li>Vite</li><li>XAMPP</li><li>phpMyAdmin</li><li>Firebase</li><li>Supabase</li><li>GitHub</li></ul></div>
 </div></div></section>
 
 <section id="education"><div class="wrap">
 <h2>Education</h2>
 <div class="edu">
-<div><h3>Universiti Teknikal Malaysia Melaka</h3><p>Bachelor of Computer Science (Software Development) with Honours</p><p class="mono">Oct 2023 – present · CGPA 3.25</p></div>
+<div><h3>Universiti Teknikal Malaysia Melaka</h3><p>Bachelor of Computer Science (Software Development) with Honours</p><p class="mono">Oct 2023 – present · CGPA 3.34</p></div>
 <div><h3>Malacca Matriculation College</h3><p>Physical Science</p><p class="mono">Jul 2021 – May 2023 · CGPA 3.00</p></div>
 </div>
 <h3 style="margin:36px 0 8px">Leadership</h3>
@@ -179,11 +200,12 @@ var root=document.documentElement,out=document.getElementById("out"),inp=documen
 function dark(){return root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 document.getElementById("theme").onclick=function(){root.dataset.theme=dark()?"light":"dark"};
 var C={
-help:["Commands: whoami, skills, projects, education, contact, clear","Click a button below or type a command."],
-whoami:["Daniel Aiman Hakimi bin Mohd Zamani","Software developer, Batu Caves, Selangor","Computer Science (Software Development), UTeM","Languages spoken: Malay, English"],
-skills:["Languages : HTML CSS JavaScript PHP Java C++ Python Kotlin Dart SQL PostgreSQL","Frameworks: React, React Native, Next.js, Flutter, Git","Tools     : VS Code, Android Studio, XAMPP, phpMyAdmin, Firebase, Supabase, GitHub"],
-projects:["1. PocketPlan: Flutter finance tracker with a Gemini AI advisor","2. Ipetro: vessel inspection reporting, cut documentation time by 50%","3. Lost and Found UTeM: Android app for 15,000+ students"],
-education:["UTeM: BCS (Software Development) with Honours, CGPA 3.25","Malacca Matriculation College: Physical Science, CGPA 3.00"],
+help:["Commands: whoami, experience, skills, projects, education, contact, clear","Click a button below or type a command."],
+whoami:["Daniel Aiman Hakimi bin Mohd Zamani","Technical Assistant Intern, CET Development SDN. BHD. (Hospital Sungai Buloh)","Software developer, Batu Caves, Selangor","Computer Science (Software Development), UTeM","Languages spoken: Malay, English"],
+experience:["Technical Assistant (Internship), CET Development SDN. BHD.","Site  : Hospital Sungai Buloh","Period: 28 Sep 2026 - 12 Mar 2027 (Ongoing)","Scope : Hardware/software device issues, device maintenance, documentation"],
+skills:["Languages : HTML CSS JavaScript TypeScript PHP Java C++ Python Kotlin Dart SQL PostgreSQL","Frameworks: React, React Native, Next.js, Flutter, Flask, Node.js, Git","Tools     : VS Code, Android Studio, Docker, SQLite, Vite, XAMPP, phpMyAdmin, Firebase, Supabase, GitHub"],
+projects:["1. CM: Self-hosted Flask/SQLite corrective maintenance & PDF/Excel reporting system","2. ARS: Zero-dependency Node.js staff attendance, shift & overtime web app","3. HandSaid: React/TypeScript sign language PWA with MediaPipe camera coaching","4. PocketPlan: Flutter budgeting app with Gemini AI advisor & spending forecasts","5. Ipetro: Vessel inspection reporting web app, cut documentation time by 50%","6. Lost and Found UTeM: Campus Android app for 15,000+ students"],
+education:["UTeM: BCS (Software Development) with Honours, CGPA 3.34","Malacca Matriculation College: Physical Science, CGPA 3.00"],
 contact:["Email : danielhakimi.zamani@gmail.com","GitHub: github.com/Ky-mee"]};
 var seq=0;function line(t,cls){var d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;d.style.animationDelay=(seq++*70)+"ms";out.appendChild(d)}
 function run(raw){var c=raw.trim().toLowerCase();if(!c)return;seq=0;
@@ -193,13 +215,13 @@ if(C[c])C[c].forEach(function(t){line(t)});else line("command not found: "+c+". 
 out.scrollTop=out.scrollHeight}
 document.getElementById("f").onsubmit=function(e){e.preventDefault();run(inp.value);inp.value=""};
 var q=document.getElementById("quick");
-["help","whoami","skills","projects","contact","clear"].forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){run(n)};q.appendChild(b)});
+["help","whoami","experience","skills","projects","contact","clear"].forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){run(n)};q.appendChild(b)});
 setTimeout(function(){run("whoami")},700);setTimeout(function(){run("help")},1900);
 var ps=[].slice.call(document.querySelectorAll(".proj")),fl=document.getElementById("filters");
-["All","Flutter","React","Firebase","Supabase"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t==="All");
+["All","Python","Node.js","React","Flutter","Firebase","Supabase"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t==="All");
 b.onclick=function(){[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});ps.forEach(function(p){p.hidden=!(t==="All"||p.dataset.tags.split(" ").indexOf(t)>-1)})};fl.appendChild(b)});
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("js");
-var els=[].slice.call(document.querySelectorAll("section h2,.about,.proj,.chips,.edu div,.list li,.mail"));
+var els=[].slice.call(document.querySelectorAll("section h2,.about,.exp,.proj,.chips,.edu div,.list li,.mail"));
 els.forEach(function(e){e.classList.add("rv")});
 [].forEach.call(document.querySelectorAll(".chips li"),function(l,i){l.style.setProperty("--i",i%12)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.15});
