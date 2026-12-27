@@ -50,13 +50,29 @@ h2::before{content:"~/";color:var(--acc);font-family:"JetBrains Mono",monospace;
 .about{max-width:62ch;font-size:1.1rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filters button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.proj,.exp,.cert{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
+.proj,.exp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:24px;margin-bottom:16px}
 .proj[hidden]{display:none}
-.proj header,.exp header,.cert header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.proj h3,.exp h3,.cert h3{font-size:1.3rem}
+.proj header,.exp header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj h3,.exp h3{font-size:1.3rem}
 .when,.stack{color:var(--mut);font-size:14px}
 .stack{margin:6px 0 10px}
-.proj .desc,.exp .desc,.cert .desc{margin:0;max-width:75ch}
+.proj .desc,.exp .desc{margin:0;max-width:75ch}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cert h3{font-size:1.1rem;line-height:1.25}
+.cert .stack{margin:0}
+.cert .desc{margin:0;font-size:14px;color:var(--mut)}
+.cert-shot{padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:block;width:100%;transition:border-color .2s,transform .2s}
+.cert-shot:hover{border-color:var(--acc);transform:translateY(-2px)}
+.cert-shot img{display:block;width:100%;height:auto;aspect-ratio:1600/1133;object-fit:contain;background:#fff}
+.cert-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:13px;color:var(--mut)}
+#cert-dlg{width:min(960px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);overflow:hidden}
+#cert-dlg::backdrop{background:rgba(10,16,28,.75)}
+.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dlg-actions{display:flex;gap:10px;align-items:center}
+.dlg-actions a{font-size:14px;text-decoration:none}
+.dlg-body{padding:16px;overflow:auto;max-height:calc(92vh - 64px);background:var(--bg)}
+.dlg-body img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 .proj ul,.exp ul{margin:0;padding-left:20px}.proj li,.exp li{margin:5px 0;max-width:75ch}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .skills h3{font-size:1.05rem;margin-bottom:10px}
@@ -90,7 +106,7 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 #ring{width:34px;height:34px;border:2px solid var(--acc);margin:-17px 0 0 -17px;transition:width .2s,height .2s,margin .2s,background .2s}
 #ring.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .wrap>div:first-child>*,.term{opacity:1}}
-@media(max-width:800px){.hero .wrap,.skills,.edu{grid-template-columns:1fr}nav .wrap{height:auto;flex-wrap:wrap;padding:10px 24px}nav ul{flex-wrap:wrap;gap:12px;font-size:14px}.hero{padding-top:32px}}
+@media(max-width:800px){.hero .wrap,.skills,.edu,.certs{grid-template-columns:1fr}nav .wrap{height:auto;flex-wrap:wrap;padding:10px 24px}nav ul{flex-wrap:wrap;gap:12px;font-size:14px}.hero{padding-top:32px}}
 </style>
 </head>
 <body>
@@ -188,21 +204,42 @@ footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(-
 
 <section id="certifications"><div class="wrap">
 <h2>Certifications</h2>
+<div class="certs">
 <article class="cert">
-<header><h3>Agentic AI for All</h3><span class="when mono">25 Dec 2026 · <a href="certs/agentic-ai-for-all.pdf" target="_blank" rel="noopener">View PDF</a></span></header>
+<button type="button" class="cert-shot" data-src="certs/agentic-ai-for-all.webp" data-pdf="certs/agentic-ai-for-all.pdf" data-title="Agentic AI for All" data-w="1600" data-h="1133" aria-label="Enlarge Agentic AI for All certificate">
+<img src="certs/agentic-ai-for-all.webp" alt="Certificate of completion for Agentic AI for All issued by Ministry of Digital, Malaysia" width="1600" height="1133" loading="lazy">
+</button>
+<h3>Agentic AI for All</h3>
 <p class="stack mono">Ministry of Digital, Malaysia · 2 Hours</p>
-<p class="desc">Covers foundational Agentic AI concepts including AI agents, prompt engineering, workflow automation, responsible AI practices, and practical use of AI tools in daily and workplace settings.</p>
+<p class="desc">Covers AI agents, prompt engineering, workflow automation, responsible AI practices, and workplace AI tools.</p>
+<div class="cert-meta mono"><span>25 Dec 2026</span><span>Click preview to enlarge</span></div>
 </article>
 <article class="cert">
-<header><h3>AI Nation 2030: The MADANI Approach</h3><span class="when mono">25 Dec 2026 · <a href="certs/ai-nation-2030.pdf" target="_blank" rel="noopener">View PDF</a></span></header>
+<button type="button" class="cert-shot" data-src="certs/ai-nation-2030.webp" data-pdf="certs/ai-nation-2030.pdf" data-title="AI Nation 2030: The MADANI Approach" data-w="1600" data-h="1132" aria-label="Enlarge AI Nation 2030: The MADANI Approach certificate">
+<img src="certs/ai-nation-2030.webp" alt="Certificate of completion for AI Nation 2030: The MADANI Approach issued by Ministry of Digital, Malaysia" width="1600" height="1132" loading="lazy">
+</button>
+<h3>AI Nation 2030: The MADANI Approach</h3>
 <p class="stack mono">Ministry of Digital, Malaysia · 30 Mins</p>
 <p class="desc">Covers Malaysia’s AI vision, MADANI values, and responsible AI adoption.</p>
+<div class="cert-meta mono"><span>25 Dec 2026</span><span>Click preview to enlarge</span></div>
 </article>
 <article class="cert">
-<header><h3>Understanding Digital Transformation</h3><span class="when mono">25 Dec 2026 · <a href="certs/understanding-digital-transformation.pdf" target="_blank" rel="noopener">View PDF</a> · <a href="https://coursera.org/verify/BVM6SY0SZQFN" target="_blank" rel="noopener">Verify</a></span></header>
+<button type="button" class="cert-shot" data-src="certs/understanding-digital-transformation.webp" data-pdf="certs/understanding-digital-transformation.pdf" data-title="Understanding Digital Transformation" data-w="1600" data-h="1237" aria-label="Enlarge Understanding Digital Transformation certificate">
+<img src="certs/understanding-digital-transformation.webp" alt="Course certificate for Understanding Digital Transformation authorized by MyDIGITAL Corporation through Coursera" width="1600" height="1237" loading="lazy">
+</button>
+<h3>Understanding Digital Transformation</h3>
 <p class="stack mono">MyDIGITAL Corporation · Coursera (Rakyat Digital)</p>
 <p class="desc">Online course authorized by MyDIGITAL Corporation and offered through Coursera, endorsed by the Ministry of Digital, Malaysia.</p>
+<div class="cert-meta mono"><span>25 Dec 2026</span><a href="https://coursera.org/verify/BVM6SY0SZQFN" target="_blank" rel="noopener">Verify</a></div>
 </article>
+</div>
+<dialog id="cert-dlg" aria-labelledby="dlg-title">
+<div class="dlg-bar">
+<strong id="dlg-title"></strong>
+<div class="dlg-actions"><a id="dlg-dl" class="mono" download>Download PDF</a><button type="button" id="dlg-close" autofocus aria-label="Close certificate preview">Close</button></div>
+</div>
+<div class="dlg-body"><img id="dlg-img" alt="" width="1600" height="1133"></div>
+</dialog>
 </div></section>
 
 <section id="contact"><div class="wrap">
@@ -240,6 +277,10 @@ setTimeout(function(){run("whoami")},700);setTimeout(function(){run("help")},190
 var ps=[].slice.call(document.querySelectorAll(".proj")),fl=document.getElementById("filters");
 ["All","Python","Node.js","React","Flutter","Firebase","Supabase"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t==="All");
 b.onclick=function(){[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});ps.forEach(function(p){p.hidden=!(t==="All"||p.dataset.tags.split(" ").indexOf(t)>-1)})};fl.appendChild(b)});
+var dlg=document.getElementById("cert-dlg"),dImg=document.getElementById("dlg-img"),dTit=document.getElementById("dlg-title"),dDl=document.getElementById("dlg-dl");
+[].forEach.call(document.querySelectorAll(".cert-shot"),function(btn){btn.onclick=function(){dTit.textContent=btn.dataset.title;dImg.src=btn.dataset.src;dImg.alt=btn.dataset.title+" certificate";dImg.width=btn.dataset.w;dImg.height=btn.dataset.h;dDl.href=btn.dataset.pdf;dlg.showModal()}});
+document.getElementById("dlg-close").onclick=function(){dlg.close()};
+dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("js");
 var els=[].slice.call(document.querySelectorAll("section h2,.about,.exp,.proj,.cert,.chips,.edu div,.list li,.mail"));
 els.forEach(function(e){e.classList.add("rv")});
