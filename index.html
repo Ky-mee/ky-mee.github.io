@@ -117,10 +117,7 @@ a[href],button{cursor:pointer}
   padding:24px;color:var(--plate-ink);box-shadow:var(--shadow-lg);
 }
 .stamp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--plate-line)}
-.stamp-op{display:flex;align-items:center;gap:12px}
-.stamp-pic{width:48px;height:58px;border-radius:4px;overflow:hidden;border:1px solid var(--plate-accent);flex-shrink:0}
-.stamp-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
-.stamp-id{font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--plate-ink)}
+.stamp-id{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--plate-ink)}
 .stamp-rev{font-size:12px;color:var(--plate-accent)}
 #intro-skip{
   min-height:44px;min-width:72px;padding:0 14px;border-radius:var(--r-sm);
@@ -363,18 +360,15 @@ footer{padding:26px 0;border-top:1px solid var(--line);font-size:13px;color:var(
 </style>
 </head>
 <body>
-<div id="intro" role="dialog" aria-modal="true" aria-label="Blueprint Mesh CAD plotter intro">
+<div id="intro" role="dialog" aria-modal="true" aria-label="Portfolio CAD plotter intro">
   <div class="plate plate-l" aria-hidden="true"></div>
   <div class="plate plate-r" aria-hidden="true"></div>
   <canvas id="plot-cv" aria-hidden="true"></canvas>
   <div class="stamp mono">
     <div class="stamp-head">
-      <div class="stamp-op">
-        <div class="stamp-pic"><img src="image/Me.jpeg" alt="Portrait of Daniel Aiman Hakimi" width="1920" height="2560"></div>
-        <div>
-          <div class="stamp-id">DRAFT // BLUEPRINT MESH</div>
-          <div class="stamp-rev">SHEET 01 / REV 2026.12</div>
-        </div>
+      <div>
+        <div class="stamp-id">KY-MEE // PORTFOLIO</div>
+        <div class="stamp-rev">REV 2026.12 / SOFTWARE DEVELOPMENT</div>
       </div>
       <button type="button" id="intro-skip">Skip</button>
     </div>
